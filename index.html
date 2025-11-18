@@ -53,10 +53,36 @@
 
     <nav class="navbar navbar-expand-lg bg-dark-grey navbar-dark fixed-top" style="top: 40px;">
         <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" id="mobileMenuToggle" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-brand mx-auto d-lg-none">
+                <img src="Assets/logo_header.svg" alt="INMO VALLEY" class="logo-header">
+            </div>
+            <div class="d-lg-none d-flex align-items-center gap-2">
+                <div class="language-selector-mobile dropdown">
+                    <button class="btn btn-link text-white text-decoration-none dropdown-toggle p-0" type="button" id="languageDropdownMobile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="Assets/spain_flag.svg" alt="Idioma" id="flagImageMobile" class="flag-icon" style="height: 20px;">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownMobile">
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#" data-lang="en">
+                                <span class="gold-bar me-2" style="width: 3px; height: 20px; background-color: var(--gold); display: inline-block;"></span>
+                                <img src="Assets/eng_flag.svg" alt="English" class="flag-icon me-2" style="height: 20px;">
+                                <span class="gold-text">English</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#" data-lang="es">
+                                <span class="gold-bar me-2" style="width: 3px; height: 20px; background-color: var(--gold); display: inline-block;"></span>
+                                <img src="Assets/spain_flag.svg" alt="Español" class="flag-icon me-2" style="height: 20px;">
+                                <span class="gold-text">Español</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link active" href="#inicio">INICIO</a></li>
                     <li class="nav-item dropdown">
@@ -70,7 +96,7 @@
                     </li>
                     <li class="nav-item"><a class="nav-link" href="#vender">Vender</a></li>
                 </ul>
-                <div class="navbar-brand mx-auto">
+                <div class="navbar-brand mx-auto d-none d-lg-block">
                     <img src="Assets/logo_header.svg" alt="INMO VALLEY" class="logo-header">
                 </div>
                 <ul class="navbar-nav ms-auto d-flex align-items-center">
@@ -93,24 +119,45 @@
     </nav>
 
  
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <button class="mobile-sidebar-close" id="mobileSidebarClose">
+                <span>&times;</span>
+            </button>
+        </div>
+        <ul class="mobile-sidebar-menu">
+            <li><a class="mobile-sidebar-link active" href="#inicio">INICIO</a></li>
+            <li class="mobile-sidebar-dropdown">
+                <a class="mobile-sidebar-link dropdown-toggle" href="#" id="mobilePropiedadesDropdown">Propiedades</a>
+                <ul class="mobile-sidebar-submenu" id="mobilePropiedadesSubmenu">
+                    <li><a href="#propiedades">Ver todas las propiedades</a></li>
+                    <li><a href="#">Alquiler a largo plazo</a></li>
+                    <li><a href="#">Nueva construcción</a></li>
+                    <li><a href="#">Venta</a></li>
+                </ul>
+            </li>
+            <li><a class="mobile-sidebar-link" href="#vender">Vender</a></li>
+        </ul>
+    </div>
+
+ 
     <section id="inicio" class="hero-section position-relative">
         <div class="hero-background"></div>
         <div class="hero-overlay position-absolute w-100 h-100">
             <div class="container h-100 position-relative">
-                <div class="row h-100 align-items-end">
-                    <div class="col-md-6 col-lg-7 position-relative">
+                <div class="row h-100 align-items-center justify-content-center">
+                    <div class="col-12 text-center position-relative">
                         <div class="ba-animated fadeInLeft delay hero-title">
                             INMO <span>VALLEY</span>
+                        </div>
+                        <div class="ba-animated fadeInBottom delay hero-banner-text">
+                            <small class="gold-script">Siempre a tu lado</small>
                         </div>
                         <div class="arrow-position">
                             <a id="toSearch" class="arrow-circle d-inline-block ba-animated fadeInLeft delay-2">
                                 <img src="Assets/Icon feather-arrow-down-circle.svg" alt="Scroll down">
                             </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-5 position-relative d-flex align-items-end">
-                        <div class="ba-animated fadeInBottom delay hero-banner-text">
-                            <small class="gold-script">Siempre a tu lado</small>
                         </div>
                     </div>
                 </div>
@@ -126,7 +173,7 @@
             <div class="container">
                 <div class="search-bar">
                     <form id="searchForm" class="row g-0">
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
+                        <div class="col-12 col-md-auto flex-fill search-field-wrapper" style="min-width: 120px;">
                             <select class="form-select" id="estado">
                                 <option>Estado</option>
                                 <option>Alquiler a largo plazo</option>
@@ -134,7 +181,7 @@
                                 <option>Venta</option>
                             </select>
                         </div>
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
+                        <div class="col-6 col-md-auto flex-fill search-field-wrapper" id="tipo-wrapper" style="min-width: 120px;">
                             <select class="form-select" id="tipo">
                                 <option>Tipo</option>
                                 <option>Adosado</option>
@@ -164,7 +211,7 @@
                                 <option>Terreno urbano</option>
                             </select>
                         </div>
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
+                        <div class="col-6 col-md-auto flex-fill search-field-wrapper" id="poblacion-wrapper" style="min-width: 120px;">
                             <select class="form-select" id="poblacion">
                                 <option>Población</option>
                                 <option>Alcala del Jucar</option>
@@ -183,53 +230,7 @@
                                 <option>Torrellano</option>
                             </select>
                         </div>
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
-                            <select class="form-select" id="zona">
-                                <option>Zona</option>
-                                <option>Algoda</option>
-                                <option>Altabix</option>
-                                <option>Asilo - Pisos Azules</option>
-                                <option>Bonavista</option>
-                                <option>Calle albacete</option>
-                                <option>CAMPILLOS</option>
-                                <option>Campo de futbol</option>
-                                <option>Carolinas bajas</option>
-                                <option>Carrus</option>
-                                <option>Castilla la mancha</option>
-                                <option>Centro</option>
-                                <option>Centro Ciudad de asis</option>
-                                <option>Club nautico</option>
-                                <option>Corazon de Jesus</option>
-                                <option>Corte Ingles</option>
-                                <option>Cortes valencianas</option>
-                                <option>Elche</option>
-                                <option>Eroski</option>
-                                <option>Farmacia</option>
-                                <option>Huerto de Travalón</option>
-                                <option>Jubalcoy</option>
-                                <option>La Aparecida</option>
-                                <option>La Florida</option>
-                                <option>La galia</option>
-                                <option>Llano de san jose</option>
-                                <option>Maitino-Perleta partida de daimes</option>
-                                <option>PEÑA LAS AGUILAS</option>
-                                <option>Perleta</option>
-                                <option>Plaza Benidorm</option>
-                                <option>Plaza Crevillente-Juzgados</option>
-                                <option>Plaza Madrid</option>
-                                <option>Poligono torrellano</option>
-                                <option>Porcelanosa</option>
-                                <option>Raval - Puertas Coloradas</option>
-                                <option>Santa Maria de Gracia</option>
-                                <option>Santa pola del este</option>
-                                <option>Sector Quinto</option>
-                                <option>Toscar</option>
-                                <option>Tres Hermanas</option>
-                                <option>Valverde</option>
-                                <option>xLas bayas</option>
-                            </select>
-                        </div>
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
+                        <div class="col-6 col-md-auto flex-fill search-field-wrapper" id="precio-hasta-wrapper" style="min-width: 120px;">
                             <select class="form-select" id="precio-hasta">
                                 <option>Precio hasta</option>
                                 <option>50.000 €</option>
@@ -249,23 +250,42 @@
                                 <option>+1.000.000 €</option>
                             </select>
                         </div>
-                        <div class="col-auto flex-fill" style="min-width: 120px;">
+                        <div class="col-6 col-md-auto flex-fill search-field-wrapper" id="precio-desde-wrapper" style="min-width: 120px;">
+                            <select class="form-select" id="precio-desde">
+                                <option>Precio desde</option>
+                                <option>50.000 €</option>
+                                <option>100.000 €</option>
+                                <option>150.000 €</option>
+                                <option>200.000 €</option>
+                                <option>250.000 €</option>
+                                <option>300.000 €</option>
+                                <option>350.000 €</option>
+                                <option>400.000 €</option>
+                                <option>450.000 €</option>
+                                <option>500.000 €</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-auto flex-fill d-none d-md-block search-field-wrapper" style="min-width: 120px;">
                             <input type="text" class="form-control" id="referencia" placeholder="Referencia">
                         </div>
-                        <div class="col-auto">
-                            <button type="submit" class="btn btn-gold d-flex align-items-center justify-content-center" style="border-radius: 0; white-space: nowrap; background-color: #ffcb00;">
-                                <img src="Assets/search.svg" alt="Buscar" class="me-2" style="height: 20px;">
-                                Buscar
-                            </button>
-                        </div>
-                        <div class="col-12 d-flex justify-content-start mt-3">
+                        <div class="col-12 d-none d-md-flex justify-content-start mt-3 gap-2">
                             <button type="button" class="btn btn-dark-grey d-flex align-items-center" id="clearFilters" style="border-radius: 0; padding: 12px 40px; margin: 0; background-color: #333;">
                                 <img src="Assets/eraser.svg" alt="Limpiar" class="me-2" style="height: 18px; filter: brightness(0) invert(1);">
                                 Limpiar Filtros
                             </button>
-                            <button type="button" class="btn d-flex align-items-center" id="advancedSearch" style="border-radius: 0; background-color: #978510; color: white; border: none; padding: 12px 40px; margin-left: 0;">
+                            <button type="button" class="btn d-flex align-items-center" id="advancedSearch" style="border-radius: 0; background-color: #978510; color: white; border: none; padding: 12px 40px; margin: 0;">
                                 <img src="Assets/advanced search.svg" alt="Avanzada" class="me-2" style="height: 18px;">
                                 Búsqueda Avanzada
+                            </button>
+                        </div>
+                        <div class="col-12 d-flex justify-content-start gap-2 mt-3 d-md-none">
+                            <button type="button" class="btn btn-dark-grey d-flex align-items-center flex-fill" id="clearFiltersMobile" style="border-radius: 0; padding: 12px 20px; margin: 0; background-color: #333;">
+                                <img src="Assets/eraser.svg" alt="Limpiar" class="me-2" style="height: 18px; filter: brightness(0) invert(1);">
+                                Limpiar Filtros
+                            </button>
+                            <button type="submit" class="btn btn-gold d-flex align-items-center justify-content-center flex-fill" style="border-radius: 0; white-space: nowrap; background-color: #ffcb00;">
+                                <img src="Assets/search.svg" alt="Buscar" class="me-2" style="height: 20px;">
+                                Buscar
                             </button>
                         </div>
                     </form>
