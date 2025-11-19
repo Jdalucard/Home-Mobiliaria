@@ -14,7 +14,6 @@
   font-smooth: antialiased;
   -webkit-font-smoothing: antialiased;
   font-family: Montserrat, sans-serif !important;
-
 }
 
 html {
@@ -314,6 +313,42 @@ body.sidebar-open {
   background-color: transparent;
   border: 2px solid transparent;
   transition: all 0.3s ease;
+}
+
+/* Ocultar elementos móviles en desktop */
+@media (min-width: 992px) {
+  .navbar-toggler {
+    display: none !important;
+  }
+
+  .navbar-brand.d-lg-none {
+    display: none !important;
+  }
+
+  .language-selector-mobile {
+    display: none !important;
+  }
+
+  .navbar .container .d-lg-none.d-flex {
+    display: none !important;
+  }
+
+  .mobile-sidebar-overlay {
+    display: none !important;
+  }
+
+  .mobile-sidebar {
+    display: none !important;
+  }
+
+  /* Asegurar que el navbar en desktop use el layout normal de Bootstrap */
+  .navbar .container {
+    display: block !important;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+  }
 }
 
 .navbar-toggler:hover {
@@ -682,8 +717,66 @@ body.sidebar-open {
   z-index: -1;
 }
 
-.hero-overlay {
-  padding-top: 100px;
+@media (min-width: 992px) {
+  .hero-overlay {
+    position: absolute !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-top: 100px;
+  }
+
+  .hero-overlay .container {
+    height: 100% !important;
+  }
+
+  .hero-overlay .row {
+    height: 100% !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-overlay .col-12.hero-content-wrapper,
+  .hero-overlay .col-12 {
+    text-align: left !important;
+    padding-left: 0 !important;
+  }
+
+  .hero-overlay .col-12.text-center {
+    text-align: left !important;
+  }
+
+  .hero-overlay .hero-title {
+    text-align: left !important;
+    font-size: 140px !important;
+    margin-top: 40px !important;
+    margin-top: 250px !important;
+  }
+
+  .arrow-position {
+    position: absolute;
+    left: 80px;
+    bottom: -70px;
+  }
+
+  .hero-title {
+    position: relative;
+  }
+
+  .hero-title span {
+    position: relative;
+  }
+
+  .hero-banner-text .gold-script {
+    margin-left: 0 !important;
+  
+
+  }
+
+  .arrow-circle {
+    position: relative !important;
+    margin-left: 0 !important;
+    display: inline-block !important;
+  }
 }
 
 @media (max-width: 991px) {
@@ -728,7 +821,7 @@ body.sidebar-open {
   font-size: 182px;
   font-weight: 300;
   line-height: 1.1;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.99);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-align: center;
@@ -741,20 +834,6 @@ body.sidebar-open {
 .hero-title span {
   display: block;
   position: relative;
-}
-
-.arrow-position {
-  position: relative;
-  text-align: center;
-  margin-top: 40px;
-  z-index: 3;
-  padding-left: 0;
-  transform: none;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
 }
 
 @media (max-width: 991px) {
@@ -787,34 +866,26 @@ body.sidebar-open {
     margin-bottom: 15px;
   }
 
-  .hero-banner-text {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 0;
-  }
-
   .hero-banner-text .gold-script {
     font-size: 48px !important;
     line-height: 1.2;
+
   }
 }
 
-.hero-banner-text {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  z-index: 10;
-  position: relative;
-  margin-top: 20px;
-  text-align: center;
+@media (min-width: 992px) {
+  .hero-banner-text {
+    display: inline-block !important;
+    text-align: left !important;
+    z-index: 1!important;
+    margin-top: 450px!important;
+  }
 }
 
 .hero-banner-text .gold-script {
   font-size: 72px !important;
   font-family: "Caveat", cursive !important;
-  color: var(--white) !important;
+  color: #978510 !important;
   font-style: normal !important;
   padding: 0 !important;
   line-height: 1 !important;
@@ -822,35 +893,11 @@ body.sidebar-open {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
+ 
+
 }
 
 .hero-banner-text.ba-animated {
-  opacity: 1 !important;
-}
-
-.hero-banner .gold-script {
-  font-size: 72px !important;
-  font-family: "Caveat", cursive !important;
-  color: #978510 !important;
-  font-style: normal !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  margin-bottom: 0;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-.hero-banner small.gold-script {
-  font-size: 72px !important;
-  font-family: "Caveat", cursive !important;
-  color: #978510 !important;
-  font-style: normal !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  margin-bottom: 0;
-  display: block !important;
-  visibility: visible !important;
   opacity: 1 !important;
 }
 
@@ -861,7 +908,7 @@ body.sidebar-open {
   flex-shrink: 0;
   cursor: pointer;
   text-align: center;
-  line-height: 120px;
+  line-height: 100px;
   transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
   will-change: transform;
@@ -1143,6 +1190,27 @@ a.arrow-circle:hover,
 .property-Future .row {
   position: relative;
   z-index: 52;
+}
+
+@media (max-width: 991px) {
+  .property-Future {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 100vh;
+    padding-bottom: 20px;
+  }
+  
+  .property-Future .row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .property-Future .col-md-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 .property-Future .col-md-4 {
@@ -1892,12 +1960,10 @@ a.arrow-circle:hover,
   color: var(--gold) !important;
 }
 
-/* Smooth Scroll */
 html {
   scroll-behavior: smooth;
 }
 
-/* Animations */
 .ba-animated {
   -webkit-animation-duration: 2s;
   animation-duration: 2s;
@@ -1978,7 +2044,6 @@ html {
   }
 }
 
-/* Responsive Adjustments */
 @media (max-width: 768px) {
   .hero-title {
     font-size: 64px;
@@ -1986,6 +2051,7 @@ html {
 
   .hero-banner-text .gold-script {
     font-size: 40px !important;
+    color: #fff !important;
   }
 
   .hero-section {
@@ -2205,6 +2271,7 @@ html {
 
   .hero-banner .gold-script {
     font-size: 36px !important;
+
   }
 
   .hero-banner-text .gold-script {
@@ -2217,10 +2284,6 @@ html {
     padding-top: 70px;
     padding-bottom: 40px;
     overflow: hidden;
-  }
-
-  .hero-banner-text {
-    margin-top: 15px;
   }
 
   .property-Future .gold-script {
